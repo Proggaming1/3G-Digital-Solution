@@ -3,563 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AstraForge | Digital Creations by Indonesian Youth</title>
+    <title>3G Digital Solution - International Digital Agency</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Playfair+Display:wght@700&display=swap');
-        
-        :root {
-            --primary-red: #dc2626;
-        }
-        
-        .hero-bg {
-            background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 50%, #ffffff 100%);
-        }
-        
-        .nav-link {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .nav-link:hover {
-            transform: translateY(-2px);
-            color: #fff !important;
-        }
-        
-        .service-card {
-            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
-        }
-        
-        .service-card:hover {
-            transform: translateY(-15px) scale(1.03);
-            box-shadow: 0 25px 50px -12px rgb(220 38 38 / 0.4);
-        }
-        
-        .player-card {
-            background: linear-gradient(145deg, #111827, #1f2937);
-            transition: all 0.4s ease;
-        }
-        
-        .player-card:hover {
-            transform: scale(1.05) rotate(1deg);
-            box-shadow: 0 0 0 8px #dc2626;
-        }
-        
-        .flag {
-            transition: transform 0.3s ease;
-        }
-        
-        .flag:hover {
-            transform: scale(1.2);
-        }
-        
-        .gradient-text {
-            background: linear-gradient(to right, #ffffff, #fee2e2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        .hero-bg { background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 50%, #ffffff 100%); }
+        .service-card { transition: all 0.4s; }
+        .service-card:hover { transform: translateY(-15px); box-shadow: 0 25px 50px -12px rgb(220 38 38 / 0.5); }
+        .player-card { transition: all 0.4s; }
+        .player-card:hover { transform: scale(1.05) rotate(2deg); box-shadow: 0 0 0 8px #dc2626; }
     </style>
 </head>
-<body class="bg-zinc-950 text-white overflow-x-hidden">
+<body class="bg-zinc-950 text-white">
+
     <!-- NAVBAR -->
-    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-red-900">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+    <nav class="fixed top-0 w-full bg-black/90 backdrop-blur-lg border-b border-red-900 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-red-600 rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg shadow-red-500/50">⭐</div>
-                <div>
-                    <span class="text-3xl font-black tracking-tighter">ASTRA</span>
-                    <span class="text-3xl font-black tracking-tighter text-red-500">FORGE</span>
-                </div>
+                <div class="w-12 h-12 bg-red-600 rounded-2xl flex items-center justify-center text-3xl font-black">3G</div>
+                <div class="font-black text-3xl tracking-tighter">3G <span class="text-red-500">DIGITAL</span></div>
             </div>
-            
-            <div class="hidden md:flex items-center gap-10 text-sm font-medium">
-                <a href="#home" onclick="navigateToSection('home')" class="nav-link text-gray-300 hover:text-white">Home</a>
-                <a href="#services" onclick="navigateToSection('services')" class="nav-link text-gray-300 hover:text-white">Services</a>
-                <a href="#team" onclick="navigateToSection('team')" class="nav-link text-gray-300 hover:text-white">Team</a>
-                <a href="#portfolio" onclick="navigateToSection('portfolio')" class="nav-link text-gray-300 hover:text-white">Portfolio</a>
-                <a href="#contact" onclick="navigateToSection('contact')" class="nav-link text-gray-300 hover:text-white">Contact</a>
+            <div class="hidden md:flex gap-8 font-medium">
+                <a href="#services" class="hover:text-red-400">Jasa</a>
+                <a href="#team" class="hover:text-red-400">Tim</a>
+                <a href="#portfolio" class="hover:text-red-400">Portfolio</a>
+                <a href="#admin" class="hover:text-red-400">Admin</a>
             </div>
-            
-            <div class="flex items-center gap-4">
-                <!-- Language Selector -->
-                <div class="relative group">
-                    <button onclick="toggleLangMenu()" class="flex items-center gap-2 px-4 py-2 bg-zinc-900 hover:bg-zinc-800 rounded-2xl text-sm font-medium border border-red-900">
-                        <span id="current-lang">ID</span>
-                        <i class="fas fa-chevron-down text-xs"></i>
-                    </button>
-                    <div id="lang-menu" class="hidden absolute right-0 mt-2 w-56 bg-zinc-900 rounded-3xl shadow-2xl py-3 border border-red-900 z-50">
-                        <a onclick="changeLanguage('id')" class="flex items-center gap-3 px-6 py-3 hover:bg-zinc-800 cursor-pointer"><span class="text-xl">🇮🇩</span> Indonesia</a>
-                        <a onclick="changeLanguage('en')" class="flex items-center gap-3 px-6 py-3 hover:bg-zinc-800 cursor-pointer"><span class="text-xl">🇬🇧</span> English</a>
-                        <a onclick="changeLanguage('zh')" class="flex items-center gap-3 px-6 py-3 hover:bg-zinc-800 cursor-pointer"><span class="text-xl">🇨🇳</span> 中文</a>
-                        <a onclick="changeLanguage('de')" class="flex items-center gap-3 px-6 py-3 hover:bg-zinc-800 cursor-pointer"><span class="text-xl">🇩🇪</span> Deutsch</a>
-                        <a onclick="changeLanguage('es')" class="flex items-center gap-3 px-6 py-3 hover:bg-zinc-800 cursor-pointer"><span class="text-xl">🇪🇸</span> Español</a>
-                        <a onclick="changeLanguage('fr')" class="flex items-center gap-3 px-6 py-3 hover:bg-zinc-800 cursor-pointer"><span class="text-xl">🇫🇷</span> Français</a>
-                    </div>
-                </div>
-                
-                <button onclick="toggleMobileMenu()" class="md:hidden w-11 h-11 flex items-center justify-center bg-zinc-900 rounded-2xl">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-                
-                <a href="#contact" onclick="navigateToSection('contact')" 
-                   class="hidden md:block px-8 py-3 bg-red-600 hover:bg-red-700 rounded-3xl font-semibold text-sm tracking-wider transition-all active:scale-95">
-                    GET IN TOUCH
-                </a>
-            </div>
-        </div>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-t border-red-900">
-            <div class="px-6 py-8 flex flex-col gap-6 text-lg">
-                <a href="#home" onclick="navigateToSection('home');toggleMobileMenu()" class="nav-link">Home</a>
-                <a href="#services" onclick="navigateToSection('services');toggleMobileMenu()" class="nav-link">Services</a>
-                <a href="#team" onclick="navigateToSection('team');toggleMobileMenu()" class="nav-link">Team</a>
-                <a href="#portfolio" onclick="navigateToSection('portfolio');toggleMobileMenu()" class="nav-link">Portfolio</a>
-                <a href="#contact" onclick="navigateToSection('contact');toggleMobileMenu()" class="nav-link">Contact</a>
-            </div>
+            <a href="#contact" class="bg-red-600 px-6 py-3 rounded-2xl font-semibold">Hubungi Kami</a>
         </div>
     </nav>
 
     <!-- HERO -->
-    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
-        <div class="max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-12 items-center">
-            <div class="space-y-8">
-                <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-3 rounded-3xl text-sm font-medium border border-white/20">
-                    <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                    INDONESIAN TEENS • GLOBAL IMPACT
-                </div>
-                
-                <h1 id="hero-title" class="text-7xl md:text-8xl font-black leading-none tracking-tighter">
-                    WE BUILD<br>THE FUTURE
-                </h1>
-                
-                <p id="hero-subtitle" class="text-2xl text-gray-300 max-w-md">
-                    Digital experiences crafted by passionate Indonesian youth for the world.
-                </p>
-                
-                <div class="flex flex-wrap gap-4">
-                    <a href="#services" onclick="navigateToSection('services')" 
-                       class="px-10 py-6 bg-white text-black font-bold text-lg rounded-3xl hover:scale-105 transition-all flex items-center gap-3">
-                        EXPLORE SERVICES <i class="fas fa-arrow-right"></i>
-                    </a>
-                    <a href="#portfolio" onclick="navigateToSection('portfolio')" 
-                       class="px-10 py-6 border-2 border-white font-bold text-lg rounded-3xl hover:bg-white/10 transition-all">
-                        VIEW OUR WORK
-                    </a>
-                </div>
-                
-                <div class="flex items-center gap-8 pt-8">
-                    <div>
-                        <div class="text-4xl font-bold text-red-400">50+</div>
-                        <div id="hero-stat1" class="text-sm text-gray-400">Projects Delivered</div>
-                    </div>
-                    <div>
-                        <div class="text-4xl font-bold text-red-400">12</div>
-                        <div id="hero-stat2" class="text-sm text-gray-400">Countries Reached</div>
-                    </div>
-                    <div>
-                        <div class="text-4xl font-bold text-red-400">∞</div>
-                        <div id="hero-stat3" class="text-sm text-gray-400">Creativity</div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="relative">
-                <div class="absolute -inset-10 bg-red-600/20 blur-3xl rounded-[4rem]"></div>
-                <img src="https://picsum.photos/id/1015/800/900" alt="Team working" 
-                     class="w-full rounded-3xl shadow-2xl border-8 border-white/30 relative z-10">
-                <div class="absolute -bottom-6 -right-6 bg-zinc-900 p-6 rounded-3xl border border-red-500 shadow-xl">
-                    <div class="flex items-center gap-4">
-                        <i class="fas fa-trophy text-5xl text-yellow-400"></i>
-                        <div>
-                            <div class="text-xl font-bold">Young Innovators Award 2025</div>
-                            <div class="text-red-400 text-sm">Jakarta • Global Stage</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="absolute bottom-10 left-1/2 flex flex-col items-center">
-            <div class="text-xs tracking-[4px] mb-3 opacity-70">SCROLL TO DISCOVER</div>
-            <i class="fas fa-chevron-down animate-bounce text-3xl"></i>
+    <section class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-6xl md:text-8xl font-black leading-none">3G DIGITAL SOLUTION</h1>
+            <p class="text-2xl mt-6 text-gray-200">Website • Game • Video Editing<br>By Indonesian Youth • Global Scale</p>
         </div>
     </section>
 
     <!-- SERVICES -->
-    <section id="services" class="py-32 bg-zinc-900">
+    <section id="services" class="py-20 bg-zinc-900">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-20">
-                <div class="inline px-6 py-2 bg-red-950 text-red-400 text-sm font-mono tracking-widest rounded-full">OUR EXPERTISE</div>
-                <h2 id="services-title" class="text-6xl font-black mt-6">What We Deliver</h2>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8" id="services-container">
-                <!-- Populated by JS -->
-            </div>
-            
-            <div class="text-center mt-16">
-                <p id="services-note" class="text-gray-400 max-w-md mx-auto">
-                    Services can be managed from our simple admin panel (contact us for details)
-                </p>
-            </div>
+            <h2 class="text-5xl font-black text-center mb-12">Layanan Kami</h2>
+            <div class="grid md:grid-cols-3 gap-8" id="services-list"></div>
         </div>
     </section>
 
     <!-- TEAM -->
-    <section id="team" class="py-32 bg-black">
+    <section id="team" class="py-20 bg-black">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-20">
-                <div class="inline px-6 py-2 bg-red-950 text-red-400 text-sm font-mono tracking-widest rounded-full">THE SQUAD</div>
-                <h2 id="team-title" class="text-6xl font-black mt-6">Meet Our Talents</h2>
-                <p id="team-subtitle" class="text-xl text-gray-400 mt-4 max-w-lg mx-auto">
-                    Like Bayern Munich stars — each with unique superpowers
-                </p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8" id="team-container">
-                <!-- Populated by JS -->
-            </div>
+            <h2 class="text-5xl font-black text-center mb-12">Tim Kami</h2>
+            <div class="grid md:grid-cols-4 gap-8" id="team-list"></div>
         </div>
     </section>
 
-    <!-- PORTFOLIO -->
-    <section id="portfolio" class="py-32 bg-zinc-900">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
-                <div>
-                    <div class="inline px-6 py-2 bg-red-950 text-red-400 text-sm font-mono tracking-widest rounded-full">CASE STUDIES</div>
-                    <h2 id="portfolio-title" class="text-6xl font-black mt-6">Our Impact</h2>
-                </div>
-                <a href="#" onclick="alert('Portfolio extended version coming soon!')" 
-                   class="text-red-400 hover:text-red-300 flex items-center gap-3 group">
-                    VIEW ALL PROJECTS 
-                    <span class="text-3xl group-hover:translate-x-2 transition">→</span>
-                </a>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="group bg-zinc-950 rounded-3xl overflow-hidden border border-zinc-800 hover:border-red-600 transition-all">
-                    <img src="https://picsum.photos/id/201/800/600" class="w-full h-80 object-cover group-hover:scale-110 transition" alt="">
-                    <div class="p-8">
-                        <div class="uppercase text-xs tracking-widest text-red-400 mb-2">E-commerce • Indonesia</div>
-                        <h3 class="text-3xl font-bold">FashionHub ID</h3>
-                        <p class="text-gray-400 mt-3">Modern fashion platform with AI recommendation engine. 400% sales growth in 6 months.</p>
-                    </div>
-                </div>
-                
-                <div class="group bg-zinc-950 rounded-3xl overflow-hidden border border-zinc-800 hover:border-red-600 transition-all">
-                    <img src="https://picsum.photos/id/870/800/600" class="w-full h-80 object-cover group-hover:scale-110 transition" alt="">
-                    <div class="p-8">
-                        <div class="uppercase text-xs tracking-widest text-red-400 mb-2">Mobile Game • Global</div>
-                        <h3 class="text-3xl font-bold">Nusantara Legends</h3>
-                        <p class="text-gray-400 mt-3">Mythology-based endless runner. 2M+ downloads across 47 countries.</p>
-                    </div>
-                </div>
+    <!-- ADMIN PANEL (Simulasi dengan localStorage) -->
+    <section id="admin" class="py-20 bg-zinc-900">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-4xl font-black text-center mb-8">Admin Panel - 3G Digital Solution</h2>
+            <div class="bg-zinc-800 p-8 rounded-3xl">
+                <h3 class="text-2xl mb-6">Tambah Jasa Baru</h3>
+                <input id="service-title" placeholder="Nama Jasa" class="w-full p-4 rounded-2xl bg-zinc-900 mb-4">
+                <input id="service-price" type="number" placeholder="Harga (Rp)" class="w-full p-4 rounded-2xl bg-zinc-900 mb-4">
+                <input id="service-icon" placeholder="Emoji/Icon" value="🌐" class="w-full p-4 rounded-2xl bg-zinc-900 mb-4">
+                <button onclick="addService()" class="w-full bg-red-600 py-4 rounded-2xl font-bold">Tambah Jasa</button>
+
+                <h3 class="text-2xl mt-12 mb-6">Tambah Anggota Tim</h3>
+                <input id="member-name" placeholder="Nama" class="w-full p-4 rounded-2xl bg-zinc-900 mb-4">
+                <input id="member-age" type="number" placeholder="Umur" class="w-full p-4 rounded-2xl bg-zinc-900 mb-4">
+                <input id="member-position" placeholder="Posisi" class="w-full p-4 rounded-2xl bg-zinc-900 mb-4">
+                <input id="member-photo" placeholder="Link Foto" class="w-full p-4 rounded-2xl bg-zinc-900 mb-4">
+                <button onclick="addMember()" class="w-full bg-red-600 py-4 rounded-2xl font-bold">Tambah Anggota</button>
             </div>
         </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="py-32 bg-black relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
-            <div>
-                <h2 id="contact-title" class="text-6xl font-black">Let's Create Something Legendary Together</h2>
-                <p id="contact-subtitle" class="mt-8 text-xl text-gray-400">
-                    Whether you're a startup or an enterprise, our young creative team is ready to bring your vision to life.
-                </p>
-                
-                <div class="mt-12 space-y-8">
-                    <div class="flex gap-6">
-                        <div class="text-4xl">🇮🇩</div>
-                        <div>
-                            <div class="font-mono text-red-400">HEADQUARTERS</div>
-                            <div class="text-2xl font-semibold">Jakarta, Indonesia</div>
-                        </div>
-                    </div>
-                    <div>
-                        <a href="mailto:hello@astraforge.id" class="block text-3xl hover:text-red-400 transition">hello@astraforge.id</a>
-                    </div>
-                </div>
+    <section id="contact" class="py-20 bg-black">
+        <div class="max-w-2xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-black mb-8">Pesan Layanan</h2>
+            <div class="bg-zinc-900 p-10 rounded-3xl">
+                <select id="order-service" class="w-full p-4 rounded-2xl bg-zinc-800 mb-6"></select>
+                <input id="customer-name" placeholder="Nama Lengkap" class="w-full p-4 rounded-2xl bg-zinc-800 mb-4">
+                <input id="customer-phone" placeholder="Nomor WhatsApp" class="w-full p-4 rounded-2xl bg-zinc-800 mb-4">
+                <textarea id="customer-notes" placeholder="Catatan / Kebutuhan" rows="4" class="w-full p-4 rounded-2xl bg-zinc-800 mb-6"></textarea>
+                <button onclick="submitOrder()" class="w-full bg-red-600 py-6 rounded-3xl font-bold text-xl">Kirim Pesanan & Bayar via GoPay</button>
+                <p class="text-yellow-400 text-sm mt-6">⚠️ Layanan akan diproses setelah pembayaran GoPay berhasil.</p>
             </div>
-            
-            <form id="contact-form" class="bg-zinc-900 p-10 rounded-3xl border border-red-900/50 space-y-8">
-                <div class="grid grid-cols-2 gap-6">
-                    <input type="text" id="name" placeholder="Your Name" class="bg-zinc-950 border border-zinc-700 focus:border-red-500 rounded-2xl px-6 py-5 outline-none">
-                    <input type="email" id="email" placeholder="Email Address" class="bg-zinc-950 border border-zinc-700 focus:border-red-500 rounded-2xl px-6 py-5 outline-none">
-                </div>
-                <textarea id="message" rows="6" placeholder="Tell us about your project..." 
-                          class="bg-zinc-950 border border-zinc-700 focus:border-red-500 rounded-3xl px-6 py-5 outline-none w-full"></textarea>
-                <button type="button" onclick="submitForm()" 
-                        class="w-full py-7 bg-red-600 hover:bg-red-700 rounded-3xl font-bold text-xl transition-all active:scale-[0.97]">
-                    SEND MESSAGE TO THE TEAM
-                </button>
-            </form>
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="bg-zinc-950 border-t border-red-900 py-20">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <div class="flex justify-center gap-8 mb-12 text-4xl">
-                <i onclick="window.open('https://instagram.com','_blank')" class="fab fa-instagram cursor-pointer hover:text-red-400 transition"></i>
-                <i onclick="window.open('https://linkedin.com','_blank')" class="fab fa-linkedin cursor-pointer hover:text-red-400 transition"></i>
-                <i onclick="window.open('https://twitter.com','_blank')" class="fab fa-x-twitter cursor-pointer hover:text-red-400 transition"></i>
-            </div>
-            <p class="text-gray-500">&copy; 2026 AstraForge. Made with ❤️ by Indonesian Teenagers for the World.</p>
-            <div class="text-xs text-gray-600 mt-8">Multi-language support • Deployed with Vercel</div>
-        </div>
-    </footer>
-
     <script>
-        // Tailwind script already included via CDN
-        
-        // Translation data
-        const translations = {
-            id: {
-                "hero-title": "KAMI BANGUN<br>MASA DEPAN",
-                "hero-subtitle": "Pengalaman digital yang dibuat oleh pemuda Indonesia penuh semangat untuk dunia.",
-                "hero-stat1": "Proyek Terselesaikan",
-                "hero-stat2": "Negara Terjangkau",
-                "hero-stat3": "Kreativitas",
-                "services-title": "Apa yang Kami Berikan",
-                "services-note": "Layanan dapat dikelola dari panel admin sederhana kami (hubungi kami untuk detail)",
-                "team-title": "Temui Talenta Kami",
-                "team-subtitle": "Seperti bintang Bayern Munich — masing-masing punya kekuatan super unik",
-                "portfolio-title": "Dampak Kami",
-                "contact-title": "Mari Ciptakan Sesuatu yang Legendaris Bersama",
-                "contact-subtitle": "Baik startup maupun perusahaan besar, tim kreatif muda kami siap mewujudkan visi Anda."
-            },
-            en: {
-                "hero-title": "WE BUILD<br>THE FUTURE",
-                "hero-subtitle": "Digital experiences crafted by passionate Indonesian youth for the world.",
-                "hero-stat1": "Projects Delivered",
-                "hero-stat2": "Countries Reached",
-                "hero-stat3": "Creativity",
-                "services-title": "What We Deliver",
-                "services-note": "Services can be managed from our simple admin panel (contact us for details)",
-                "team-title": "Meet Our Talents",
-                "team-subtitle": "Like Bayern Munich stars — each with unique superpowers",
-                "portfolio-title": "Our Impact",
-                "contact-title": "Let's Create Something Legendary Together",
-                "contact-subtitle": "Whether you're a startup or an enterprise, our young creative team is ready to bring your vision to life."
-            },
-            zh: {
-                "hero-title": "我们打造<br>未来",
-                "hero-subtitle": "由充满激情的印尼青年为世界打造的数字体验。",
-                "hero-stat1": "已交付项目",
-                "hero-stat2": "覆盖国家",
-                "hero-stat3": "创造力",
-                "services-title": "我们的服务",
-                "services-note": "服务可通过我们的简单管理面板进行管理",
-                "team-title": "认识我们的团队",
-                "team-subtitle": "像拜仁慕尼黑球星一样——每个人都有独特超能力",
-                "portfolio-title": "我们的影响",
-                "contact-title": "让我们共同创造传奇",
-                "contact-subtitle": "无论您是初创公司还是大型企业，我们年轻的创意团队都已准备好实现您的愿景。"
-            },
-            de: {
-                "hero-title": "WIR BAUEN<br>DIE ZUKUNFT",
-                "hero-subtitle": "Digitale Erlebnisse, geschaffen von leidenschaftlichen indonesischen Jugendlichen für die Welt.",
-                "hero-stat1": "Projekte geliefert",
-                "hero-stat2": "Länder erreicht",
-                "hero-stat3": "Kreativität",
-                "services-title": "Was wir liefern",
-                "services-note": "Dienste können über unser einfaches Admin-Panel verwaltet werden",
-                "team-title": "Treffen Sie unser Team",
-                "team-subtitle": "Wie die Stars des FC Bayern — jeder mit einzigartigen Superkräften",
-                "portfolio-title": "Unser Impact",
-                "contact-title": "Lassen Sie uns gemeinsam etwas Legendäres schaffen",
-                "contact-subtitle": "Egal ob Startup oder Konzern – unser junges Kreativteam ist bereit, Ihre Vision zum Leben zu erwecken."
-            },
-            es: {
-                "hero-title": "CONSTRUIMOS<br>EL FUTURO",
-                "hero-subtitle": "Experiencias digitales creadas por jóvenes indonesios apasionados para el mundo.",
-                "hero-stat1": "Proyectos entregados",
-                "hero-stat2": "Países alcanzados",
-                "hero-stat3": "Creatividad",
-                "services-title": "Lo que entregamos",
-                "services-note": "Los servicios se pueden gestionar desde nuestro panel de administración simple",
-                "team-title": "Conoce a nuestro equipo",
-                "team-subtitle": "Como las estrellas del Bayern de Múnich — cada uno con superpoderes únicos",
-                "portfolio-title": "Nuestro impacto",
-                "contact-title": "Creemos algo legendario juntos",
-                "contact-subtitle": "Ya sea startup o empresa, nuestro joven equipo creativo está listo para hacer realidad tu visión."
-            },
-            fr: {
-                "hero-title": "NOUS CONSTRUISONS<br>L'AVENIR",
-                "hero-subtitle": "Expériences numériques créées par des jeunes indonésiens passionnés pour le monde.",
-                "hero-stat1": "Projets livrés",
-                "hero-stat2": "Pays atteints",
-                "hero-stat3": "Créativité",
-                "services-title": "Ce que nous livrons",
-                "services-note": "Les services peuvent être gérés depuis notre simple panneau d'administration",
-                "team-title": "Rencontrez notre équipe",
-                "team-subtitle": "Comme les stars du Bayern Munich — chacun avec des superpouvoirs uniques",
-                "portfolio-title": "Notre impact",
-                "contact-title": "Créons quelque chose de légendaire ensemble",
-                "contact-subtitle": "Que vous soyez une startup ou une entreprise, notre jeune équipe créative est prête à concrétiser votre vision."
+        let services = JSON.parse(localStorage.getItem('services')) || [
+            {id:1, title:"Pembuatan Website", price:5000000, icon:"🌐"},
+            {id:2, title:"Pembuatan Game", price:15000000, icon:"🎮"},
+            {id:3, title:"Video Editing", price:3000000, icon:"🎥"}
+        ];
+
+        let team = JSON.parse(localStorage.getItem('team')) || [
+            {id:1, name:"Rizky Aditya", age:19, position:"Founder & Developer", photo:"https://picsum.photos/id/64/400"},
+            {id:2, name:"Sinta Wijaya", age:18, position:"Creative Director", photo:"https://picsum.photos/id/65/400"},
+        ];
+
+        function saveData() {
+            localStorage.setItem('services', JSON.stringify(services));
+            localStorage.setItem('team', JSON.stringify(team));
+        }
+
+        function renderServices() {
+            const container = document.getElementById('services-list');
+            container.innerHTML = services.map(s => `
+                <div class="service-card bg-zinc-950 border border-red-900 p-8 rounded-3xl text-center">
+                    <div class="text-6xl mb-6">${s.icon}</div>
+                    <h3 class="text-2xl font-bold">${s.title}</h3>
+                    <p class="text-red-400 text-3xl font-semibold mt-4">Rp ${s.price.toLocaleString('id-ID')}</p>
+                    <button onclick="selectService(${s.id})" class="mt-8 w-full py-4 bg-red-600 rounded-2xl font-bold">Pesan</button>
+                </div>
+            `).join('');
+        }
+
+        function renderTeam() {
+            const container = document.getElementById('team-list');
+            container.innerHTML = team.map(m => `
+                <div class="player-card bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-700">
+                    <img src="${m.photo}" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <p class="text-red-400">${m.age} tahun</p>
+                        <p class="text-xl font-bold">${m.name}</p>
+                        <p class="text-gray-400">${m.position}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addService() {
+            const title = document.getElementById('service-title').value;
+            const price = parseInt(document.getElementById('service-price').value);
+            const icon = document.getElementById('service-icon').value || '🌟';
+            if (title && price) {
+                services.push({id: Date.now(), title, price, icon});
+                saveData();
+                renderServices();
+                alert('Jasa berhasil ditambahkan!');
             }
+        }
+
+        function addMember() {
+            const name = document.getElementById('member-name').value;
+            const age = parseInt(document.getElementById('member-age').value);
+            const position = document.getElementById('member-position').value;
+            const photo = document.getElementById('member-photo').value || 'https://picsum.photos/400';
+            if (name && position) {
+                team.push({id: Date.now(), name, age: age||18, position, photo});
+                saveData();
+                renderTeam();
+                alert('Anggota tim berhasil ditambahkan!');
+            }
+        }
+
+        let selectedServiceId = null;
+        function selectService(id) {
+            selectedServiceId = id;
+            const service = services.find(s => s.id === id);
+            document.getElementById('order-service').value = service.title;
+            document.getElementById('contact').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function submitOrder() {
+            const name = document.getElementById('customer-name').value;
+            const phone = document.getElementById('customer-phone').value;
+            if (!name || !phone) {
+                alert("Nama dan nomor WhatsApp wajib diisi!");
+                return;
+            }
+            alert(`✅ Pesanan untuk ${name} telah diterima!\n\nSilakan lakukan pembayaran via GoPay ke nomor admin.\nTim kami akan menghubungi segera.`);
+            document.getElementById('customer-name').value = '';
+            document.getElementById('customer-phone').value = '';
+        }
+
+        // Inisialisasi
+        window.onload = () => {
+            renderServices();
+            renderTeam();
+            
+            // Isi dropdown order
+            const select = document.getElementById('order-service');
+            services.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.title;
+                opt.textContent = `${s.title} - Rp ${s.price.toLocaleString('id-ID')}`;
+                select.appendChild(opt);
+            });
         };
-        
-        let currentLang = 'id';
-        
-        function changeLanguage(lang) {
-            currentLang = lang;
-            document.getElementById('current-lang').textContent = lang.toUpperCase();
-            
-            // Update all translatable elements
-            Object.keys(translations[lang]).forEach(key => {
-                const el = document.getElementById(key);
-                if (el) el.innerHTML = translations[lang][key];
-            });
-            
-            // Close menu
-            document.getElementById('lang-menu').classList.add('hidden');
-        }
-        
-        function toggleLangMenu() {
-            document.getElementById('lang-menu').classList.toggle('hidden');
-        }
-        
-        // Services data
-        const services = [
-            {
-                icon: "🌐",
-                title: {id: "Pembuatan Website", en: "Website Development", zh: "网站开发", de: "Webentwicklung", es: "Desarrollo Web", fr: "Développement Web"},
-                desc: {id: "Website modern, cepat, dan SEO friendly.", en: "Modern, fast, SEO-friendly websites.", zh: "现代、快速且SEO友好的网站。", de: "Moderne, schnelle und SEO-freundliche Websites.", es: "Sitios web modernos, rápidos y optimizados para SEO.", fr: "Sites web modernes, rapides et optimisés SEO."}
-            },
-            {
-                icon: "🎮",
-                title: {id: "Pembuatan Game", en: "Game Development", zh: "游戏开发", de: "Spieleentwicklung", es: "Desarrollo de Juegos", fr: "Développement de Jeux"},
-                desc: {id: "Game mobile & web yang seru dan adiktif.", en: "Fun and addictive mobile & web games.", zh: "有趣且令人上瘾的移动和网页游戏。", de: "Spaßige und süchtig machende Mobile- & Web-Spiele.", es: "Juegos móviles y web divertidos y adictivos.", fr: "Jeux mobiles et web amusants et addictifs."}
-            },
-            {
-                icon: "🎥",
-                title: {id: "Video Editor", en: "Video Editing", zh: "视频剪辑", de: "Videoschnitt", es: "Edición de Video", fr: "Montage Vidéo"},
-                desc: {id: "Konten video berkualitas tinggi untuk brand Anda.", en: "High-quality video content for your brand.", zh: "为您的品牌提供高质量视频内容。", de: "Hochwertige Videoinhalte für Ihre Marke.", es: "Contenido de video de alta calidad para tu marca.", fr: "Contenu vidéo de haute qualité pour votre marque."}
-            }
-        ];
-        
-        function renderServices(lang = 'id') {
-            const container = document.getElementById('services-container');
-            container.innerHTML = '';
-            
-            services.forEach(service => {
-                const card = document.createElement('div');
-                card.className = `service-card bg-zinc-950 border border-red-900/50 p-10 rounded-3xl group`;
-                card.innerHTML = `
-                    <div class="text-7xl mb-8">${service.icon}</div>
-                    <h3 class="text-3xl font-bold mb-4">${service.title[lang]}</h3>
-                    <p class="text-gray-400 leading-relaxed">${service.desc[lang]}</p>
-                    <div class="mt-10 pt-8 border-t border-red-900/30 text-red-400 font-medium flex items-center gap-3 group-hover:gap-5 transition-all">
-                        LEARN MORE <span class="text-xl">→</span>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-        
-        // Team data (Bayern-style)
-        const teamMembers = [
-            {
-                name: "Rizky Aditya",
-                role: {id: "Founder & Lead Developer", en: "Founder & Lead Developer"},
-                photo: "https://picsum.photos/id/64/400/400",
-                stats: "99 Overall • Web Wizard",
-                badge: "🇮🇩"
-            },
-            {
-                name: "Sinta Wijaya",
-                role: {id: "Creative Director", en: "Creative Director"},
-                photo: "https://picsum.photos/id/65/400/400",
-                stats: "96 Overall • Design Maestro",
-                badge: "🇮🇩"
-            },
-            {
-                name: "Fajar Nugraha",
-                role: {id: "Game Lead", en: "Game Lead"},
-                photo: "https://picsum.photos/id/201/400/400",
-                stats: "94 Overall • Pixel God",
-                badge: "🇮🇩"
-            },
-            {
-                name: "Laras Putri",
-                role: {id: "Video & Motion", en: "Video & Motion"},
-                photo: "https://picsum.photos/id/1005/400/400",
-                stats: "92 Overall • Storyteller",
-                badge: "🇮🇩"
-            }
-        ];
-        
-        function renderTeam(lang = 'id') {
-            const container = document.getElementById('team-container');
-            container.innerHTML = '';
-            
-            teamMembers.forEach(member => {
-                const cardHTML = `
-                    <div class="player-card rounded-3xl overflow-hidden border-2 border-transparent hover:border-red-500 p-2">
-                        <div class="relative">
-                            <img src="${member.photo}" class="w-full aspect-square object-cover rounded-2xl" alt="${member.name}">
-                            <div class="absolute top-4 right-4 bg-black/70 text-4xl p-2 rounded-2xl backdrop-blur">${member.badge}</div>
-                        </div>
-                        <div class="p-6">
-                            <div class="font-mono text-red-400 text-sm">${member.stats}</div>
-                            <div class="text-2xl font-bold mt-1">${member.name}</div>
-                            <div class="text-gray-400">${member.role[lang]}</div>
-                        </div>
-                    </div>
-                `;
-                container.innerHTML += cardHTML;
-            });
-        }
-        
-        function navigateToSection(section) {
-            document.getElementById(section).scrollIntoView({ behavior: 'smooth' });
-        }
-        
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
-        
-        function submitForm() {
-            const name = document.getElementById('name').value;
-            if (name) {
-                alert(`Terima kasih ${name}! Tim kami akan menghubungi Anda segera. 🚀`);
-                document.getElementById('contact-form').reset();
-            } else {
-                alert('Please fill your name!');
-            }
-        }
-        
-        // Initialize everything
-        function initialize() {
-            // Render dynamic content
-            renderServices('id');
-            renderTeam('id');
-            
-            // Keyboard shortcut for language
-            document.addEventListener('keydown', (e) => {
-                if (e.key === '/' && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
-                    toggleLangMenu();
-                    e.preventDefault();
-                }
-            });
-            
-            // Close lang menu when clicking outside
-            document.addEventListener('click', (e) => {
-                const menu = document.getElementById('lang-menu');
-                if (!e.target.closest('.relative')) {
-                    menu.classList.add('hidden');
-                }
-            });
-            
-            console.log('%cAstraForge Website Ready! 🌍 Made for international scale.', 'color:#dc2626; font-family:monospace');
-        }
-        
-        // Auto start
-        window.onload = initialize;
     </script>
 </body>
 </html>
