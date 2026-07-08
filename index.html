@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3G Digital Solution - Solusi Digital Masa Depan</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">3G Digital Solution</div>
+            <ul class="nav-menu">
+                <li><a href="#welcome" class="nav-link">Home</a></li>
+                <li><a href="#why-us" class="nav-link">Mengapa Kami</a></li>
+                <li><a href="#catalog" class="nav-link">Katalog</a></li>
+                <li><a href="#team" class="nav-link">Tim Kami</a></li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">🌐</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" data-lang="id">Bahasa Indonesia</a></li>
+                        <li><a href="#" data-lang="en">English</a></li>
+                        <li><a href="#" data-lang="nl">Nederlands</a></li>
+                        <li><a href="#" data-lang="de">Deutsch</a></li>
+                        <li><a href="#" data-lang="fr">Français</a></li>
+                        <li><a href="#" data-lang="es">Español</a></li>
+                    </ul>
+                </li>
+                <li><a href="admin.html" class="nav-link admin-btn">Admin</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Welcome Section -->
+    <section id="welcome" class="welcome-section">
+        <div class="welcome-container">
+            <div class="welcome-box hologram-box">
+                <div class="hologram-effect"></div>
+                <h1 id="welcome-title">Selamat Datang</h1>
+                <p id="welcome-subtitle">Bergabunglah dengan revolusi digital masa depan bersama 3G Digital Solution</p>
+                <button class="cta-button" id="cta-button">Mulai Sekarang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="why-us-section">
+        <div class="container">
+            <h2 id="why-title">Mengapa Memilih Kami?</h2>
+            <div class="why-us-grid">
+                <div class="why-us-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3 id="why-feature-1-title">Teknologi Terdepan</h3>
+                    <p id="why-feature-1-desc">Kami menggunakan teknologi hologram masa depan untuk solusi bisnis Anda</p>
+                </div>
+                <div class="why-us-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3 id="why-feature-2-title">Keamanan Terjamin</h3>
+                    <p id="why-feature-2-desc">Sistem keamanan berlapis untuk melindungi data bisnis Anda</p>
+                </div>
+                <div class="why-us-card">
+                    <i class="fas fa-headset"></i>
+                    <h3 id="why-feature-3-title">Dukungan 24/7</h3>
+                    <p id="why-feature-3-desc">Tim profesional kami siap membantu Anda kapan saja</p>
+                </div>
+                <div class="why-us-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3 id="why-feature-4-title">Solusi Scalable</h3>
+                    <p id="why-feature-4-desc">Infrastruktur yang dapat berkembang sesuai kebutuhan bisnis Anda</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="catalog-section">
+        <div class="container">
+            <h2 id="catalog-title">Katalog Produk</h2>
+            <div class="catalog-carousel">
+                <div class="catalog-track">
+                    <!-- Katalog items akan di-load dari database -->
+                </div>
+                <div class="catalog-nav">
+                    <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="carousel-indicators"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team-section">
+        <div class="container">
+            <h2 id="team-title">Tim Profesional Kami</h2>
+            <div class="team-grid">
+                <!-- Tim items akan di-load dari database -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p id="footer-text">&copy; 2024 3G Digital Solution. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Modal untuk Admin -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="auth-title">Admin Login</h2>
+            <input type="password" id="admin-password" placeholder="Masukkan password admin" />
+            <button id="login-btn">Login</button>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

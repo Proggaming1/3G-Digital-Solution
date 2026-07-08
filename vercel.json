@@ -1,0 +1,13 @@
+{
+  "buildCommand": "echo Build complete",
+  "outputDirectory": ".",
+  "env": {
+    "ADMIN_PASSWORD": "@admin123"
+  },
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}

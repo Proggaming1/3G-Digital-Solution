@@ -1,0 +1,21 @@
+{
+  "name": "3g-digital-solution",
+  "version": "1.0.0",
+  "description": "Website modern untuk 3G Digital Solution dengan tema hologram masa depan",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server",
+    "build": "echo \"Build complete\""
+  },
+  "keywords": [
+    "digital",
+    "solution",
+    "hologram",
+    "technology"
+  ],
+  "author": "Proggaming1",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.0"
+  }
+}
